@@ -1,0 +1,22 @@
+{
+  "name": "fib/immutable-commerce-ledger",
+  "description": "Immutable audit ledger and tamper detection layer for Shopware 6",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "version": "1.0.0",
+  "require": {
+    "shopware/core": "*"
+  },
+  "extra": {
+    "shopware-plugin-class": "Fib\\ImmutableCommerceLedger\\FibImmutableCommerceLedger",
+    "label": {
+      "de-DE": "Fib Immutable Commerce Ledger",
+      "en-GB": "Fib Immutable Commerce Ledger"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Fib\\ImmutableCommerceLedger\\": "src/"
+    }
+  }
+}
