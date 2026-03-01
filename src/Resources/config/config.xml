@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Immutable Commerce Ledger</title>
+
+        <input-field type="bool">
+            <name>enableVerifyTask</name>
+            <label>Integritätsprüfung (Scheduled Task) aktiv</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>enableAnchorTask</name>
+            <label>Tägliches Hash-Anchoring aktiv</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>anchorRequireCleanChain</name>
+            <label>Ankeren nur bei sauberer Hash-Kette</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>alertWebhookUrl</name>
+            <label>Alert Webhook URL (optional)</label>
+            <placeholder>https://example.tld/compliance-alerts</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>anchorWebhookUrl</name>
+            <label>Anchor Webhook URL (optional)</label>
+            <placeholder>https://example.tld/ledger-anchor</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>webhookSharedSecret</name>
+            <label>Webhook Shared Secret (HMAC SHA256)</label>
+        </input-field>
+
+        <input-field type="int">
+            <name>webhookTimeoutSeconds</name>
+            <label>Webhook Timeout (Sekunden)</label>
+            <defaultValue>5</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>exportDirectory</name>
+            <label>Export-Verzeichnis</label>
+            <defaultValue>var/fib-ledger-exports</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>exportHmacSecret</name>
+            <label>Export-Signatur Secret (optional, HMAC SHA256)</label>
+        </input-field>
+    </card>
+</config>

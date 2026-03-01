@@ -11,7 +11,10 @@ class LedgerHasher
     {
         $normalized = $this->normalize($payload);
 
-        return (string) json_encode($normalized, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES);
+        return (string) json_encode(
+            $normalized,
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+        );
     }
 
     /**

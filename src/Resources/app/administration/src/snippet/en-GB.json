@@ -1,0 +1,63 @@
+{
+  "fib-immutable-ledger": {
+    "module": {
+      "title": "Immutable Commerce Ledger",
+      "description": "Tamper-evident audit ledger for critical Shopware changes",
+      "navigation": "Immutable Ledger"
+    },
+    "list": {
+      "title": "Immutable Ledger",
+      "columns": {
+        "sequenceNo": "Seq",
+        "entityName": "Entity",
+        "action": "Action",
+        "operation": "Operation",
+        "sourceType": "Source",
+        "userId": "User",
+        "entityPk": "Entity PK",
+        "occurredAt": "Occurred At",
+        "entryHash": "Entry Hash"
+      },
+      "summary": {
+        "title": "Compliance Summary",
+        "totalEntries": "Entries",
+        "lastSequenceNo": "Last Sequence",
+        "lastOccurredAt": "Last Event",
+        "lastEntryHash": "Tail Hash",
+        "inserts": "Inserts",
+        "updates": "Updates",
+        "deletes": "Deletes",
+        "topEntities": "Top Entities",
+        "latestAnchor": "Latest Anchor Status",
+        "latestAnchorAt": "Latest Anchor Time"
+      },
+      "filters": {
+        "title": "Filters",
+        "search": "Search",
+        "entityName": "Entity Name",
+        "allOperations": "All operations"
+      },
+      "actions": {
+        "refresh": "Refresh",
+        "clearFilters": "Clear Filters",
+        "verify": "Verify Integrity",
+        "anchor": "Create Anchor",
+        "exportTitle": "GoBD / DSGVO Export",
+        "export": "Create Export",
+        "lastExport": "Last Export",
+        "lastVerify": "Last Verify"
+      },
+      "notifications": {
+        "loadError": "Failed to load ledger entries.",
+        "summaryError": "Failed to load ledger summary.",
+        "verifyOk": "Ledger integrity is valid.",
+        "verifyFailed": "Integrity check reported issues.",
+        "verifyRequestError": "Verify request failed.",
+        "anchorDone": "Anchor created.",
+        "anchorError": "Anchor request failed.",
+        "exportDone": "Export created.",
+        "exportError": "Export request failed."
+      }
+    }
+  }
+}

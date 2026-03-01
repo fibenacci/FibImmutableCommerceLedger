@@ -1,0 +1,63 @@
+{
+  "fib-immutable-ledger": {
+    "module": {
+      "title": "Immutable Commerce Ledger",
+      "description": "Manipulationssicheres Audit-Ledger für kritische Shopware-Änderungen",
+      "navigation": "Immutable Ledger"
+    },
+    "list": {
+      "title": "Immutable Ledger",
+      "columns": {
+        "sequenceNo": "Seq",
+        "entityName": "Entität",
+        "action": "Aktion",
+        "operation": "Operation",
+        "sourceType": "Quelle",
+        "userId": "Benutzer",
+        "entityPk": "Entitäts-PK",
+        "occurredAt": "Zeitpunkt",
+        "entryHash": "Entry-Hash"
+      },
+      "summary": {
+        "title": "Compliance-Zusammenfassung",
+        "totalEntries": "Einträge",
+        "lastSequenceNo": "Letzte Sequenz",
+        "lastOccurredAt": "Letztes Event",
+        "lastEntryHash": "Tail-Hash",
+        "inserts": "Inserts",
+        "updates": "Updates",
+        "deletes": "Deletes",
+        "topEntities": "Top-Entitäten",
+        "latestAnchor": "Letzter Anchor-Status",
+        "latestAnchorAt": "Letzte Anchor-Zeit"
+      },
+      "filters": {
+        "title": "Filter",
+        "search": "Suche",
+        "entityName": "Entitätsname",
+        "allOperations": "Alle Operationen"
+      },
+      "actions": {
+        "refresh": "Aktualisieren",
+        "clearFilters": "Filter zurücksetzen",
+        "verify": "Integrität prüfen",
+        "anchor": "Anchor erzeugen",
+        "exportTitle": "GoBD / DSGVO Export",
+        "export": "Export erzeugen",
+        "lastExport": "Letzter Export",
+        "lastVerify": "Letzte Prüfung"
+      },
+      "notifications": {
+        "loadError": "Ledger-Einträge konnten nicht geladen werden.",
+        "summaryError": "Ledger-Zusammenfassung konnte nicht geladen werden.",
+        "verifyOk": "Ledger-Integrität ist gültig.",
+        "verifyFailed": "Integritätsprüfung hat Probleme gefunden.",
+        "verifyRequestError": "Prüf-Anfrage fehlgeschlagen.",
+        "anchorDone": "Anchor wurde erzeugt.",
+        "anchorError": "Anchor-Anfrage fehlgeschlagen.",
+        "exportDone": "Export wurde erzeugt.",
+        "exportError": "Export-Anfrage fehlgeschlagen."
+      }
+    }
+  }
+}

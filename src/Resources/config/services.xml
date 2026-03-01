@@ -10,17 +10,58 @@
             <tag name="shopware.entity.definition"/>
         </service>
 
+        <service id="Fib\ImmutableCommerceLedger\Core\Config\LedgerSettings"/>
+
         <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerHasher"/>
         <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerWriter"/>
         <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerVerifier"/>
+        <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerReadService"/>
+        <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerAlertService"/>
+        <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerMonitoringService"/>
+        <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerAnchorService"/>
+        <service id="Fib\ImmutableCommerceLedger\Core\Audit\LedgerExportService"/>
         <service id="Fib\ImmutableCommerceLedger\Core\Audit\AuditEventFactory"/>
 
         <service id="Fib\ImmutableCommerceLedger\Subscriber\ImmutableLedgerSubscriber">
             <tag name="kernel.event_subscriber"/>
         </service>
 
+        <service id="Fib\ImmutableCommerceLedger\Controller\Api\LedgerAdminActionController" public="true">
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
         <service id="Fib\ImmutableCommerceLedger\Command\VerifyLedgerIntegrityCommand">
             <tag name="console.command"/>
+        </service>
+
+        <service id="Fib\ImmutableCommerceLedger\Command\ExportLedgerCommand">
+            <tag name="console.command"/>
+        </service>
+
+        <service id="Fib\ImmutableCommerceLedger\Command\AnchorLedgerCommand">
+            <tag name="console.command"/>
+        </service>
+
+        <service id="Fib\ImmutableCommerceLedger\ScheduledTask\VerifyLedgerIntegrityTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+
+        <service id="Fib\ImmutableCommerceLedger\ScheduledTask\VerifyLedgerIntegrityTaskHandler">
+            <tag name="messenger.message_handler"/>
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+        </service>
+
+        <service id="Fib\ImmutableCommerceLedger\ScheduledTask\DailyLedgerAnchorTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+
+        <service id="Fib\ImmutableCommerceLedger\ScheduledTask\DailyLedgerAnchorTaskHandler">
+            <tag name="messenger.message_handler"/>
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
         </service>
     </services>
 </container>

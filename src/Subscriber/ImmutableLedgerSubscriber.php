@@ -115,7 +115,7 @@ class ImmutableLedgerSubscriber implements EventSubscriberInterface
                     $this->decodePrimaryKey($result->getPrimaryKey())
                 );
 
-                if ($payload === null) {
+                if (empty($payload)) {
                     continue;
                 }
 
@@ -136,7 +136,9 @@ class ImmutableLedgerSubscriber implements EventSubscriberInterface
             return false;
         }
 
-        if ($result->getOperation() === EntityWriteResult::OPERATION_UPDATE && empty($result->getPayload())) {
+        if ($result->getOperation() === EntityWriteResult::OPERATION_UPDATE
+            && empty($result->getPayload())
+        ) {
             return false;
         }
 

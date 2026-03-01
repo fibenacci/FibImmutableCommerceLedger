@@ -1,0 +1,131 @@
+<sw-page class="fib-immutable-ledger-list">
+    <template #smart-bar-header>
+        <h2>{{ $tc('fib-immutable-ledger.list.title') }}</h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <sw-button variant="ghost" @click="clearFilters">
+            {{ $tc('fib-immutable-ledger.list.actions.clearFilters') }}
+        </sw-button>
+        <sw-button variant="ghost" @click="runVerify" :is-loading="actionLoading">
+            {{ $tc('fib-immutable-ledger.list.actions.verify') }}
+        </sw-button>
+        <sw-button variant="ghost" @click="runAnchor" :is-loading="actionLoading">
+            {{ $tc('fib-immutable-ledger.list.actions.anchor') }}
+        </sw-button>
+        <sw-button variant="primary" @click="refreshAll" :is-loading="isLoading || summaryLoading">
+            {{ $tc('fib-immutable-ledger.list.actions.refresh') }}
+        </sw-button>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <sw-card :title="$tc('fib-immutable-ledger.list.summary.title')" :is-loading="summaryLoading">
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.totalEntries') }}:</strong> {{ summary.totalEntries }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.lastSequenceNo') }}:</strong> {{ summary.lastSequenceNo || '—' }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.lastOccurredAt') }}:</strong> {{ formatDate(summary.lastOccurredAt) }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.lastEntryHash') }}:</strong> {{ shortText(summary.lastEntryHash, 28) }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.inserts') }}:</strong> {{ summary.operationCounts?.insert ?? 0 }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.updates') }}:</strong> {{ summary.operationCounts?.update ?? 0 }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.deletes') }}:</strong> {{ summary.operationCounts?.delete ?? 0 }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.topEntities') }}:</strong> {{ topEntitiesLabel() }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.latestAnchor') }}:</strong> {{ summary.latestAnchor?.status || '—' }}</div>
+                    <div><strong>{{ $tc('fib-immutable-ledger.list.summary.latestAnchorAt') }}:</strong> {{ formatDate(summary.latestAnchor?.anchoredAt) }}</div>
+                </sw-container>
+            </sw-card>
+
+            <sw-card :title="$tc('fib-immutable-ledger.list.actions.exportTitle')">
+                <sw-container columns="220px auto" gap="16px">
+                    <sw-single-select
+                        :value="exportFormat"
+                        :options="[{ value: 'jsonl', label: 'JSONL' }, { value: 'csv', label: 'CSV' }]"
+                        label-property="label"
+                        value-property="value"
+                        @update:value="exportFormat = $event"
+                    />
+                    <sw-button @click="runExport" :is-loading="actionLoading">
+                        {{ $tc('fib-immutable-ledger.list.actions.export') }}
+                    </sw-button>
+                </sw-container>
+                <div v-if="lastExport" style="margin-top: 12px;">
+                    <strong>{{ $tc('fib-immutable-ledger.list.actions.lastExport') }}:</strong>
+                    {{ lastExport.dataFile }} ({{ lastExport.rowCount }})
+                </div>
+                <div v-if="lastVerify" style="margin-top: 12px;">
+                    <strong>{{ $tc('fib-immutable-ledger.list.actions.lastVerify') }}:</strong>
+                    {{ lastVerify.ok ? 'OK' : 'TAMPERED' }} / {{ verifyIssuesLabel() }}
+                </div>
+            </sw-card>
+
+            <sw-card :title="$tc('fib-immutable-ledger.list.filters.title')">
+                <sw-container columns="1fr 220px 220px auto" gap="16px">
+                    <sw-text-field
+                        v-model:value="searchTerm"
+                        :label="$tc('fib-immutable-ledger.list.filters.search')"
+                        @change="onSearchTermChange"
+                    />
+                    <sw-text-field
+                        v-model:value="entityFilter"
+                        :label="$tc('fib-immutable-ledger.list.filters.entityName')"
+                        @change="onEntityFilterChange"
+                    />
+                    <sw-single-select
+                        :value="operationFilter"
+                        :options="operationOptions"
+                        label-property="label"
+                        value-property="value"
+                        @update:value="onOperationFilterChange"
+                    />
+                    <sw-button @click="refreshAll" :is-loading="isLoading">{{ $tc('fib-immutable-ledger.list.actions.refresh') }}</sw-button>
+                </sw-container>
+            </sw-card>
+
+            <sw-data-grid
+                :data-source="items"
+                :columns="columns"
+                :is-loading="isLoading"
+                :allow-inline-edit="false"
+                :show-actions="false"
+                :sort-by="sortBy"
+                :sort-direction="sortDirection"
+                @sort="onSortColumn"
+            >
+                <template #column-sequenceNo="{ item }">
+                    {{ item.sequenceNo }}
+                </template>
+
+                <template #column-operation="{ item }">
+                    <sw-label appearance="pill" :variant="operationVariant(item.operation)">
+                        {{ item.operation }}
+                    </sw-label>
+                </template>
+
+                <template #column-userId="{ item }">
+                    {{ shortText(item.userId, 20) }}
+                </template>
+
+                <template #column-entityPk="{ item }">
+                    {{ shortText(item.entityPk, 24) }}
+                </template>
+
+                <template #column-occurredAt="{ item }">
+                    {{ formatDate(item.occurredAt) }}
+                </template>
+
+                <template #column-entryHash="{ item }">
+                    {{ shortText(item.entryHash, 20) }}
+                </template>
+            </sw-data-grid>
+
+            <sw-pagination
+                v-if="total > limit"
+                :total="total"
+                :limit="limit"
+                :page="page"
+                @page-change="onPageChange"
+                @limit-change="onLimitChange"
+            />
+        </sw-card-view>
+    </template>
+</sw-page>
