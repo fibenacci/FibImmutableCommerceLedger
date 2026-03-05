@@ -1,3 +1,5 @@
+ACHTUNG AI-Prototype! Work in Progress. xD
+
 # Fib Immutable Commerce Ledger
 
 Manipulationssicherer Audit- und Compliance-Layer für Shopware 6.
